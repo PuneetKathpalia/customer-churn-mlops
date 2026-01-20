@@ -129,3 +129,44 @@ The project utilizes standard machine learning libraries like SciPy and scikit-l
 The outcome of this customer churn prediction project involves developing a machine learning model to predict whether customers are likely to churn or not. This prediction is based on various customer attributes such as age, gender, location, subscription length, monthly bill, and total usage. The model's primary purpose is to assist in identifying customers who are at a higher risk of churning, enabling the business to take proactive measures to retain them. By using the trained model to predict churn, the company can allocate resources more effectively, personalize engagement strategies, and implement targeted retention efforts. Ultimately, the project's success is measured by the model's ability to make predictions, helping the company reduce churn rates, improve customer satisfaction, and optimize its customer retention strategies.
 
 
+# `Customer Churn Prediction - MLOps Pipeline Extension`
+The project extend an existing open source customer churn prediction repository by adding an end to end MLOps workflow.
+The goal was not only to train a machine learning model but also to automate the training evaluation versioning and deployment process using best MLOps practices. A conditional logic gate was implemented to ensure that only models that outperform the current production baseline are promoted.
+
+# `What was Implemented and Why`
+I choose to extend the originally project by converting it from a notebook based workflow into an automated pipeline the pipeline includes data loading preprocessing model training evaluation model versioning and deployment readiness a lightweight baseline model using numeric features for selected to ensure fast training low storage usage and reliable deployment which align the real world production constraints.
+
+# `MLOps Pipeline Description`
+    Automated training and evaluation pipeline using Python script 
+    
+    Model versioning with the simple model registry 
+    
+    Conditional deployment logic comparing new model performance against the production baseline 
+    
+    Deployment ready fast API service for inference
+
+# `Conditional deployment logic`
+
+A logic gate was implemented in the pipeline to compare the newly trained model against the currently productionized baseline model stored in a model registry the pipeline only promotes the new model if its F1-score is greater than or equal to the baseline models F1-score if the new model underperforms deployment is blocked and the existing production model remain unchanged
+
+# `How to Run the Project`
+
+    Create and activate a virtual environment 
+    
+    Install dependencies 
+    
+    Run the training pipeline 
+    
+    Start the API server
+
+EXAMPLE COMMANDS:
+    python -m src.pipeline
+    uvicorn api.app:app --reload
+
+# `Assumptions and Limitations`
+
+For the initial production baseline only numeric features were used to avoid high cardinality categorical feature explosion and large model artifacts the design prioritized pipeline reliability and deployment safety categorical feature enrichment can be added later once the envelope's workflow is fully validated
+
+## REFLECTION
+
+Using a coding assistant helped me move faster by guiding environment setup debugging issue and structuring the envelopes pipeline correctly it was particularly useful when resolving dependency conflict and implementing conditional deployment logic some suggestions initially led to performance or storage challenge which required iteration and simplification this experience highlighted the importance of adapting solution to real world system constraints overall assistance was most useful and architectural guidance and troubleshooting while final decision still required my own reasoning
